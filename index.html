@@ -12,11 +12,9 @@ layout: null
     <script>
         try {
             document.documentElement.dataset.theme =
-                localStorage.getItem("theme") ||
-                (window.matchMedia("(prefers-color-scheme: dark)").matches
-                    ? "dark" : "light");
+                localStorage.getItem("theme") || "dark";
         } catch {
-            document.documentElement.dataset.theme = "light";
+            document.documentElement.dataset.theme = "dark";
         }
     </script>
 
@@ -119,11 +117,25 @@ layout: null
             height: 19px;
         }
 
+        /* Introduction */
+
+        .intro {
+            max-width: 1200px;
+            margin: 96px auto 0;
+            padding: 0 28px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .intro p {
+            margin: 0;
+        }
+
         /* Main layout */
 
         .layout {
             max-width: 1200px;
-            margin: 104px auto 0;
+            margin: 32px auto 0;
             padding: 0 28px;
             display: grid;
             grid-template-columns: 180px minmax(0, 1fr);
@@ -310,9 +322,14 @@ layout: null
         }
 
         @media (max-width: 650px) {
+            .intro {
+                margin-top: 88px;
+                padding: 0 20px;
+            }
+
             .layout {
                 display: block;
-                margin-top: 88px;
+                margin-top: 24px;
                 padding: 0 20px;
             }
 
@@ -368,6 +385,10 @@ layout: null
             </nav>
         </div>
     </header>
+
+    <div class="intro">
+        <p>{{ site.description | escape }}</p>
+    </div>
 
     <div class="layout">
 

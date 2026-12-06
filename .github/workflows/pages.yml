@@ -41,6 +41,7 @@ jobs:
       - name: Synchronise repository metadata
         env:
           REPO_METADATA_TOKEN: ${{ secrets.REPO_METADATA_TOKEN }}
+          PUBLIC_TOPICS: ${{ vars.PUBLIC_TOPICS }}
         run: python scripts/sync_repos.py
 
       - name: Set up Ruby

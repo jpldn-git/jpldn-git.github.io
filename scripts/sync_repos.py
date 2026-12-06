@@ -16,13 +16,9 @@ CATEGORIES = {
 
 # Only explicitly approved technical topics are published.
 PUBLIC_TOPICS = {
-    "machine-learning",
-    "deep-learning",
-    "backtesting",
-    "trading",
-    "execution",
-    "time-series",
-    "analytics",
+    topic.strip()
+    for topic in os.environ.get("PUBLIC_TOPICS", "").split(",")
+    if topic.strip()
 }
 
 OUTPUT_FILE = Path(__file__).resolve().parents[1] / "_data" / "projects.json"
