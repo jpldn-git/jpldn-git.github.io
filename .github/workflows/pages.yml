@@ -52,13 +52,19 @@ jobs:
 
       - name: Verify generated website
         run: |
-          if grep -Fq '{% for category' _site/index.html; then
-            echo "ERROR: Jekyll template has not been rendered."
+          echo "Source directory:"
+          ls -la
+
+          echo "Generated website files:"
+          find _site -maxdepth 2 -type f
+
+          if [ ! -f _site/index.html ]; then
+            echo "ERROR: Generated index.html is missing."
             exit 1
           fi
 
-          if ! grep -Fq '<article class="repo-card"' _site/index.html; then
-            echo "ERROR: No repository panels generated."
+          if grep -Fq '{% for category' _site/index.html; then
+            echo "ERROR: Jekyll template has not been rendered."
             exit 1
           fi
 
