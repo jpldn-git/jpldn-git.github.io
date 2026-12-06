@@ -50,10 +50,20 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
-      - name: Build Jekyll website
-        env:
-          JEKYLL_ENV: production
-        run: bundle exec jekyll build
+      - name: Verify generated website
+        run: |
+          if grep -Fq '{% for category' _site/index.html; then
+            echo "ERROR: Jekyll template has not been rendered."
+            exit 1
+          fi
+
+          if ! grep -Fq '<article class="repo-card"' _site/index.html; then
+            echo "ERROR: No repository panels generated."
+            exit 1
+          fi
+
+          echo "Repository panels generated:"
+          grep -Fc '<article class="repo-card"' _site/index.html
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
