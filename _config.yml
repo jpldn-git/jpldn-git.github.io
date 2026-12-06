@@ -1,0 +1,13 @@
+
+title: Project Catalogue
+description: Independent research & development
+url: "https://jpldn-git.github.io"
+baseurl: ""
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - scripts
+  - Gemfile
+  - Gemfile.lock

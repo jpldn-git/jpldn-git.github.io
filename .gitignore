@@ -1,0 +1,12 @@
+# Jekyll generated files
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local dependencies
+.bundle/
+vendor/
+
+# Local development data
+_data
