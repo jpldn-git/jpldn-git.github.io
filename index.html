@@ -133,16 +133,17 @@ layout: null
         }
 
         .intro .contact { margin-top: 8px; font-size: 12px; }
-        .contact a { color: var(--muted); text-decoration: none; }
-        .contact a:hover { text-decoration: underline; }
-        .contributions { margin-top: 24px; max-width: 850px; }
+        .contact a { color: #218739; text-decoration: underline; }
+        [data-theme="dark"] .contact a { color: #3fb950; }
+        .contact a:hover { color: var(--text); }
+        .contributions { margin-top: 24px; max-width: calc(50% + 94px); }
         .contributions h2 { font-size: 14px; font-weight: 500; color: var(--text); margin: 0 0 8px; }
         .calendar-panel { border: 1px solid var(--border); border-radius: 5px; padding: 12px; overflow-x: auto; }
-        .calendar-grid { display: flex; gap: 3px; width: max-content; }
-        .calendar-week { display: grid; grid-template-rows: 16px repeat(7, 11px); gap: 3px; width: 11px; }
+        .calendar-grid { display: flex; gap: 2px; width: max-content; }
+        .calendar-week { display: grid; grid-template-rows: 16px repeat(7, 9px); gap: 2px; width: 9px; }
         .calendar-labels { width: 28px; font-size: 10px; }
         .calendar-month { font-size: 10px; white-space: nowrap; }
-        .calendar-day { width: 11px; height: 11px; border-radius: 2px; }
+        .calendar-day { width: 9px; height: 9px; border-radius: 2px; }
         .level-0 { background: #ebedf0; }
         .level-1 { background: #9be9a8; }
         .level-2 { background: #40c463; }
@@ -197,7 +198,10 @@ layout: null
 
         .topic-option input {
             accent-color: var(--muted);
-            margin: 3px 0 0;
+            margin: 3px 0 0 2px;
+            flex-shrink: 0;
+            width: 13px;
+            height: 13px;
         }
 
         #clear-filters {
@@ -330,6 +334,7 @@ layout: null
         /* Responsive layout */
 
         @media (max-width: 850px) {
+            .contributions { max-width: calc(50% + 73px); }
             .layout {
                 grid-template-columns: 140px minmax(0, 1fr);
                 gap: 22px;
@@ -346,6 +351,7 @@ layout: null
         }
 
         @media (max-width: 650px) {
+            .contributions { max-width: 100%; }
             .intro {
                 margin-top: 88px;
                 padding: 0 20px;
@@ -413,7 +419,7 @@ layout: null
     <div class="intro">
         <p>{{ site.description | escape }}</p>
         {% if site.email and site.email != empty %}
-        <p class="contact">Enquiries: <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+        <p class="contact"><a href="mailto:{{ site.email | escape }}">Enquiries Here</a></p>
         {% endif %}
         {% assign calendar = site.data.contributions %}
         {% if calendar %}
