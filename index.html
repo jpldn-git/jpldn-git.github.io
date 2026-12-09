@@ -132,6 +132,29 @@ layout: null
             margin: 0;
         }
 
+        .intro .contact { margin-top: 8px; font-size: 12px; }
+        .contact a { color: var(--muted); text-decoration: none; }
+        .contact a:hover { text-decoration: underline; }
+        .contributions { margin-top: 24px; max-width: 850px; }
+        .contributions h2 { font-size: 14px; font-weight: 500; color: var(--text); margin: 0 0 8px; }
+        .calendar-panel { border: 1px solid var(--border); border-radius: 5px; padding: 12px; overflow-x: auto; }
+        .calendar-grid { display: flex; gap: 3px; width: max-content; }
+        .calendar-week { display: grid; grid-template-rows: 16px repeat(7, 11px); gap: 3px; width: 11px; }
+        .calendar-labels { width: 28px; font-size: 10px; }
+        .calendar-month { font-size: 10px; white-space: nowrap; }
+        .calendar-day { width: 11px; height: 11px; border-radius: 2px; }
+        .level-0 { background: #ebedf0; }
+        .level-1 { background: #9be9a8; }
+        .level-2 { background: #40c463; }
+        .level-3 { background: #30a14e; }
+        .level-4 { background: #216e39; }
+        [data-theme="dark"] .level-0 { background: #262626; }
+        [data-theme="dark"] .level-1 { background: #0e4429; }
+        [data-theme="dark"] .level-2 { background: #006d32; }
+        [data-theme="dark"] .level-3 { background: #26a641; }
+        [data-theme="dark"] .level-4 { background: #39d353; }
+        .calendar-legend { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 10px; font-size: 10px; }
+
         /* Main layout */
 
         .layout {
@@ -389,6 +412,36 @@ layout: null
 
     <div class="intro">
         <p>{{ site.description | escape }}</p>
+        {% if site.email and site.email != empty %}
+        <p class="contact">Enquiries: <a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a></p>
+        {% endif %}
+        {% assign calendar = site.data.contributions %}
+        {% if calendar %}
+        <section class="contributions" aria-label="GitHub contribution activity">
+            <h2>{{ calendar.total }} contributions in the last year</h2>
+            <div class="calendar-panel" tabindex="0" aria-label="Contribution calendar, scroll horizontally if needed">
+                <div class="calendar-grid">
+                    <div class="calendar-week calendar-labels" aria-hidden="true">
+                        <span style="grid-row: 3">Mon</span>
+                        <span style="grid-row: 5">Wed</span>
+                        <span style="grid-row: 7">Fri</span>
+                    </div>
+                    {% for week in calendar.weeks %}
+                    <div class="calendar-week">
+                        <span class="calendar-month" style="grid-row: 1">{{ week.month | escape }}</span>
+                        {% for day in week.days %}
+                        <span class="calendar-day level-{{ day.level }}" style="grid-row: {{ day.row }}" role="img" aria-label="{{ day.count }} contributions on {{ day.date }}" title="{{ day.count }} contributions on {{ day.date }}"></span>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="calendar-legend" aria-hidden="true">Less
+                    {% for level in (0..4) %}<span class="calendar-day level-{{ level }}"></span>{% endfor %}
+                    More
+                </div>
+            </div>
+        </section>
+        {% endif %}
     </div>
 
     <div class="layout">

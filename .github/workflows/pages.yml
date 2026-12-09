@@ -44,6 +44,12 @@ jobs:
           PUBLIC_TOPICS: ${{ vars.PUBLIC_TOPICS }}
         run: python scripts/sync_repos.py
 
+      - name: Synchronise contribution activity
+        continue-on-error: true
+        env:
+          REPO_METADATA_TOKEN: ${{ secrets.REPO_METADATA_TOKEN }}
+        run: python scripts/sync_contributions.py
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
